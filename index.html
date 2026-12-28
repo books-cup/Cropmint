@@ -214,30 +214,34 @@
       transition: width 0.08s linear;
     }
 
-    .preview-wrap {
-      margin-top: 16px;
-      display: none;
-      gap: 10px;
-    }
-
-    .preview-wrap.active {
-      display: grid;
-    }
-
-    .preview-img {
-      max-width: 100%;
-      max-height: 290px;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      margin: 0 auto;
-    }
-
     .meta {
-      font-size: 0.86rem;
+      margin-top: 14px;
+      font-size: 0.88rem;
       color: var(--muted);
       text-align: center;
+      display: none;
+    }
+
+    .meta.active {
+      display: block;
+    }
+
+    .ad-slot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      min-height: 0;
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .card h2 {
@@ -320,20 +324,29 @@
         </div>
       </div>
 
-      <div class="preview-wrap" id="previewWrap">
-        <img id="previewImg" class="preview-img" alt="Preview" />
-        <div class="meta" id="metaText"></div>
-      </div>
+      <div class="meta" id="metaText"></div>
     </section>
+
+    <!-- AdSense Slot 1: Under main converter card -->
+    <div class="ad-slot" id="adSlotMid" style="display:none;">
+      <span class="ad-label">Advertisement</span>
+      <!-- Paste AdSense display unit code here -->
+    </div>
 
     <section class="card">
       <h2>Why use CropMint?</h2>
       <ul>
-        <li><strong>Complete Privacy:</strong> Your photos are never uploaded to any server. Everything runs locally via HTML5 Canvas.</li>
+        <li><strong>Complete Privacy:</strong> Your photos are never uploaded to any server. Everything runs locally in your browser.</li>
         <li><strong>Fast &amp; Lightweight:</strong> Convert images in seconds with no bloat.</li>
         <li><strong>Web Ready:</strong> Export cleanly to PNG, JPG, or WebP.</li>
       </ul>
     </section>
+
+    <!-- AdSense Slot 2: Above footer -->
+    <div class="ad-slot" id="adSlotBottom" style="display:none;">
+      <span class="ad-label">Advertisement</span>
+      <!-- Paste AdSense display unit code here -->
+    </div>
   </main>
 
   <footer>
@@ -359,8 +372,6 @@
     const progressStatus = document.getElementById("progressStatus");
     const progressPercent = document.getElementById("progressPercent");
     const progressFill = document.getElementById("progressFill");
-    const previewWrap = document.getElementById("previewWrap");
-    const previewImg = document.getElementById("previewImg");
     const metaText = document.getElementById("metaText");
 
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -399,10 +410,9 @@
         img.onload = () => {
           loadedImage = img;
           processBtn.disabled = false;
-          previewWrap.classList.add("active");
-          previewImg.src = ev.target.result;
           const kb = (originalSize / 1024).toFixed(1);
           metaText.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · ${kb} KB`;
+          metaText.classList.add("active");
           downloadBtn.style.display = "none";
           progressWrap.classList.remove("active");
         };
@@ -465,7 +475,6 @@
           currentOutputUrl = URL.createObjectURL(blob);
 
           setProgress(100, "Done!");
-          previewImg.src = currentOutputUrl;
           downloadBtn.href = currentOutputUrl;
           downloadBtn.download = `cropmint-output.${ext}`;
           downloadBtn.style.display = "inline-flex";
@@ -473,6 +482,7 @@
           const origKB = (originalSize / 1024).toFixed(1);
           const outKB = (blob.size / 1024).toFixed(1);
           metaText.textContent = `${targetW} × ${targetH} px · ${origKB} KB → ${outKB} KB (${ext.toUpperCase()})`;
+          metaText.classList.add("active");
           processBtn.disabled = false;
         }, mime, mime === "image/png" ? undefined : 0.92);
       }, 450);
