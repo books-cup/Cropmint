@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CropMint — Free Image Converter, Compressor & Resizer</title>
-  <meta name="description" content="Convert, compress, and resize images privately in your browser with CropMint. Supports PNG, JPG, and WebP." />
+  <title>CropMint — Image Converter &amp; Resizer</title>
+  <meta name="description" content="Convert, compress, and resize images locally in your browser with CropMint." />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -27,10 +27,9 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
-    /* هيدر نظيف وأنحف */
     .navbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -40,13 +39,11 @@
     }
 
     .nav-inner {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
     }
 
     .brand {
@@ -57,55 +54,33 @@
       text-decoration: none;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
     .hero {
-      max-width: 820px;
-      margin: 20px auto 14px;
+      max-width: 780px;
+      margin: 18px auto 12px;
       padding: 0 16px;
       text-align: center;
     }
 
     .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.35rem, 3.8vw, 1.85rem);
+      margin: 0;
+      font-size: clamp(1.35rem, 3.6vw, 1.75rem);
       font-weight: 800;
       color: var(--text);
     }
 
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
     main {
-      max-width: 820px;
-      margin: 0 auto 36px;
+      max-width: 780px;
+      margin: 0 auto 32px;
       padding: 0 16px;
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
@@ -126,7 +101,7 @@
     }
 
     .drop-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       margin: 0 0 4px;
     }
@@ -134,11 +109,11 @@
     .drop-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .controls {
-      margin-top: 18px;
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
@@ -154,9 +129,9 @@
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text);
+      color: var(--muted);
       margin-bottom: 5px;
     }
 
@@ -184,16 +159,6 @@
       border: none;
       background: transparent;
       accent-color: var(--primary);
-    }
-
-    .ratio-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      cursor: pointer;
     }
 
     .actions {
@@ -236,9 +201,9 @@
     }
 
     .preview-wrap {
-      margin-top: 18px;
+      margin-top: 16px;
       display: none;
-      gap: 12px;
+      gap: 10px;
     }
 
     .preview-wrap.active {
@@ -247,7 +212,7 @@
 
     .preview-img {
       max-width: 100%;
-      max-height: 300px;
+      max-height: 290px;
       object-fit: contain;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -256,30 +221,25 @@
     }
 
     .meta {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       text-align: center;
     }
 
     .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.12rem;
+      margin: 0 0 8px;
+      font-size: 1.05rem;
     }
 
-    .card ul {
+    .card p {
       margin: 0;
-      padding-left: 18px;
       color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .card li + li {
-      margin-top: 6px;
+      font-size: 0.9rem;
     }
 
     footer {
-      max-width: 820px;
-      margin: 0 auto 30px;
+      max-width: 780px;
+      margin: 0 auto 28px;
       padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
@@ -300,24 +260,18 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="./" class="brand">CropMint</a>
-      <div class="nav-links">
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="contact.html">Contact</a>
-      </div>
     </div>
   </nav>
 
   <header class="hero">
-    <h1>Convert, Compress &amp; Resize Images</h1>
-    <p>Free, fast, and 100% private — everything runs locally in your browser.</p>
+    <h1>Image Converter &amp; Resizer</h1>
   </header>
 
   <main>
     <section class="card">
       <div class="drop-zone" id="dropZone" role="button" tabindex="0">
-        <p class="drop-title">Tap to choose an image or drag &amp; drop it here</p>
-        <p class="drop-sub">Supports PNG, JPG, WebP, GIF · No uploads required</p>
+        <p class="drop-title">Choose or drop an image</p>
+        <p class="drop-sub">PNG, JPG, WebP · Local only</p>
         <input type="file" id="fileInput" accept="image/*" hidden />
       </div>
 
@@ -340,37 +294,28 @@
       <div class="dims-row">
         <div>
           <label for="widthInput">Width (px)</label>
-          <input type="number" id="widthInput" min="1" placeholder="Original width" disabled />
+          <input type="number" id="widthInput" min="1" placeholder="Auto" disabled />
         </div>
         <div>
           <label for="heightInput">Height (px)</label>
-          <input type="number" id="heightInput" min="1" placeholder="Original height" disabled />
+          <input type="number" id="heightInput" min="1" placeholder="Auto" disabled />
         </div>
       </div>
 
-      <label class="ratio-check">
-        <input type="checkbox" id="keepRatio" checked />
-        Keep aspect ratio
-      </label>
-
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="processBtn" disabled>Process Image</button>
+        <button type="button" class="btn btn-primary" id="processBtn" disabled>Process</button>
         <a class="btn btn-secondary" id="downloadBtn" download="cropmint-output.png" style="display:none;">Download</a>
       </div>
 
       <div class="preview-wrap" id="previewWrap">
-        <img id="previewImg" class="preview-img" alt="Processed preview" />
+        <img id="previewImg" class="preview-img" alt="Preview" />
         <div class="meta" id="metaText"></div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Why use CropMint?</h2>
-      <ul>
-        <li><strong>Complete Privacy:</strong> Your photos are never uploaded to any external server. Everything runs locally using HTML5 Canvas.</li>
-        <li><strong>Fast &amp; Lightweight:</strong> Instant format conversion, compression, and resizing with zero bloat.</li>
-        <li><strong>SEO &amp; Web Ready:</strong> Optimize images into PNG, JPG, or WebP for faster pages.</li>
-      </ul>
+      <h2>Local processing</h2>
+      <p>Images are converted, compressed, and resized inside your browser via HTML5 Canvas with no uploads.</p>
     </section>
   </main>
 
@@ -395,7 +340,6 @@
     const qualityVal = document.getElementById("qualityVal");
     const widthInput = document.getElementById("widthInput");
     const heightInput = document.getElementById("heightInput");
-    const keepRatio = document.getElementById("keepRatio");
     const processBtn = document.getElementById("processBtn");
     const downloadBtn = document.getElementById("downloadBtn");
     const previewWrap = document.getElementById("previewWrap");
@@ -409,7 +353,7 @@
     });
 
     widthInput.addEventListener("input", () => {
-      if (!loadedImage || !keepRatio.checked) return;
+      if (!loadedImage) return;
       const w = parseInt(widthInput.value, 10);
       if (!Number.isNaN(w) && w > 0) {
         heightInput.value = Math.round(w / aspectRatio);
@@ -417,7 +361,7 @@
     });
 
     heightInput.addEventListener("input", () => {
-      if (!loadedImage || !keepRatio.checked) return;
+      if (!loadedImage) return;
       const h = parseInt(heightInput.value, 10);
       if (!Number.isNaN(h) && h > 0) {
         widthInput.value = Math.round(h * aspectRatio);
