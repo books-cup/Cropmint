@@ -148,7 +148,7 @@
 
   <main>
     <article class="card">
-      <h1>Say hello</h1>
+      <h1>Contact Us</h1>
       <p>Spotted something off, have an idea for CropMint, or just want to ask a question? Drop a line whenever it suits you.</p>
 
       <form id="contactForm" action="https://formspree.io/f/mbgjqeww" method="POST">
@@ -201,14 +201,14 @@
         if (res.ok) {
           form.reset();
           statusMsg.className = "status success";
-          statusMsg.textContent = "تم الإرسال بنجاح";
+          statusMsg.textContent = "Message sent successfully.";
         } else {
           statusMsg.className = "status error";
-          statusMsg.textContent = "تعذر الإرسال، حاول مرة ثانية.";
+          statusMsg.textContent = "Couldn't send your message. Please try again.";
         }
       } catch {
         statusMsg.className = "status error";
-        statusMsg.textContent = "مشكلة بالاتصال، حاول مرة ثانية.";
+        statusMsg.textContent = "Network error. Please try again.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send";
