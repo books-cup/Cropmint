@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – CropMint</title>
+  <meta name="description" content="Contact CropMint for feedback, bug reports, or tool requests." />
+  <style>
+    :root { --bg:#f4f6f9; --card:#fff; --text:#1f2937; --muted:#6b7280; --primary:#2563eb; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    header { background:var(--card); border-bottom:1px solid var(--border); padding:1.1rem 1.25rem; text-align:center; }
+    header a { color:var(--primary); text-decoration:none; font-size:1.45rem; font-weight:800; }
+    main { max-width:780px; margin:1.75rem auto; padding:0 1rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.75rem; }
+    h1 { font-size:1.6rem; margin-bottom:0.75rem; }
+    p { color:#4b5563; font-size:0.96rem; margin-bottom:0.85rem; }
+    label { display:block; font-weight:600; font-size:0.9rem; margin:0.75rem 0 0.3rem; }
+    input, textarea { width:100%; padding:0.7rem 0.8rem; border:1px solid var(--border); border-radius:8px; font-size:0.95rem; font-family:inherit; }
+    textarea { min-height:130px; resize:vertical; }
+    button { margin-top:1rem; background:var(--primary); color:#fff; border:none; border-radius:8px; padding:0.75rem 1.35rem; font-size:0.95rem; font-weight:600; cursor:pointer; }
+    .hint { font-size:0.85rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; padding:1.75rem 1rem 2.5rem; color:var(--muted); font-size:0.85rem; }
+    footer a { color:inherit; text-decoration:none; margin:0 0.5rem; }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">CropMint</a></header>
+  <main>
+    <section class="card">
+      <h1>Contact CropMint</h1>
+      <p>Have a suggestion for a new image tool, spotted a bug, or want to get in touch? Send a message below or email us directly at <strong>support@cropmint.app</strong>.</p>
+
+      <form id="contactForm">
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send via Email App</button>
+        <p class="hint">Because this site is hosted statically on GitHub Pages, submitting opens your default email client pre-filled with your message.</p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>
+      &copy; 2026 CropMint
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+  </footer>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("name").value.trim());
+      const email = encodeURIComponent(document.getElementById("email").value.trim());
+      const msg = encodeURIComponent(document.getElementById("message").value.trim());
+      const subject = encodeURIComponent("CropMint Feedback from " + decodeURIComponent(name));
+      const body = encodeURIComponent("Name: " + decodeURIComponent(name) + "\nEmail: " + decodeURIComponent(email) + "\n\n" + decodeURIComponent(msg));
+      window.location.href = "mailto:support@cropmint.app?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
