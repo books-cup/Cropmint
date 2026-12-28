@@ -85,7 +85,6 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    /* تكبير مربع اختيار الصورة شوية */
     .drop-zone {
       border: 2px dashed #93c5fd;
       background: var(--surface-soft);
@@ -122,8 +121,8 @@
       align-items: end;
     }
 
-    .quality-box.disabled {
-      opacity: 0.5;
+    .quality-box.muted {
+      opacity: 0.65;
     }
 
     .dims-row {
@@ -165,6 +164,7 @@
       border: none;
       background: transparent;
       accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .actions {
@@ -206,7 +206,6 @@
       cursor: not-allowed;
     }
 
-    /* شريط التحميل والعدّاد المئوي */
     .progress-wrap {
       margin-top: 14px;
       display: none;
@@ -331,9 +330,9 @@
           </select>
         </div>
 
-        <div class="quality-box disabled" id="qualityBox">
-          <label for="qualityRange" id="qualityLabel">Quality: <span id="qualityVal">85</span>% (Lossless PNG)</label>
-          <input type="range" id="qualityRange" min="10" max="100" value="85" disabled />
+        <div class="quality-box" id="qualityBox">
+          <label for="qualityRange">Quality: <span id="qualityVal">85</span>% <span id="qualityNote" style="font-weight:400;">(PNG ignores quality)</span></label>
+          <input type="range" id="qualityRange" min="10" max="100" value="85" />
         </div>
       </div>
 
@@ -399,7 +398,8 @@
     const fileInput = document.getElementById("fileInput");
     const formatSelect = document.getElementById("formatSelect");
     const qualityBox = document.getElementById("qualityBox");
-    const qualityLabel = document.getElementById("qualityLabel");
+    const qualityVal = document.getElementById("qualityVal");
+    const qualityNote = document.getElementById("qualityNote");
     const qualityRange = document.getElementById("qualityRange");
     const widthInput = document.getElementById("widthInput");
     const heightInput = document.getElementById("heightInput");
@@ -417,13 +417,9 @@
 
     function updateQualityState() {
       const isPng = formatSelect.value === "image/png";
-      qualityRange.disabled = isPng;
-      qualityBox.classList.toggle("disabled", isPng);
-      if (isPng) {
-        qualityLabel.innerHTML = `Quality: <span id="qualityVal">${qualityRange.value}</span>% (Lossless PNG)`;
-      } else {
-        qualityLabel.innerHTML = `Quality: <span id="qualityVal">${qualityRange.value}</span>%`;
-      }
+      qualityVal.textContent = qualityRange.value;
+      qualityNote.textContent = isPng ? "(PNG ignores quality)" : "";
+      qualityBox.classList.toggle("muted", isPng);
     }
 
     formatSelect.addEventListener("change", updateQualityState);
