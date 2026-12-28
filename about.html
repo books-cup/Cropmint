@@ -1,51 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About – CropMint</title>
-  <meta name="description" content="Learn about CropMint, a fast, free, and privacy-first browser-based image converter, compressor, and resizer." />
+  <title>About — CropMint</title>
+  <meta name="description" content="A simple, private place to switch images between PNG, JPG, and WebP." />
   <style>
-    :root { --bg:#f4f6f9; --card:#fff; --text:#1f2937; --muted:#6b7280; --primary:#2563eb; --border:#e5e7eb; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    header { background:var(--card); border-bottom:1px solid var(--border); padding:1.1rem 1.25rem; text-align:center; }
-    header a { color:var(--primary); text-decoration:none; font-size:1.45rem; font-weight:800; }
-    main { max-width:780px; margin:1.75rem auto; padding:0 1rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.75rem; }
-    h1 { font-size:1.6rem; margin-bottom:0.75rem; }
-    h2 { font-size:1.15rem; margin:1.35rem 0 0.45rem; }
-    p, li { color:#4b5563; font-size:0.96rem; margin-bottom:0.6rem; }
-    ul { padding-left:1.25rem; }
-    footer { text-align:center; padding:1.75rem 1rem 2.5rem; color:var(--muted); font-size:0.85rem; }
-    footer a { color:inherit; text-decoration:none; margin:0 0.5rem; }
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    main {
+      max-width: 780px;
+      margin: 22px auto 32px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    h1 { margin: 0 0 12px; font-size: 1.55rem; }
+    h2 { margin: 22px 0 8px; font-size: 1.12rem; }
+    p, li { color: var(--muted); font-size: 0.97rem; }
+    ul { margin: 0; padding-left: 20px; }
+    li + li { margin-top: 6px; }
+    footer {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary-dark); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <header><a href="index.html">CropMint</a></header>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="./" class="brand">CropMint</a>
+    </div>
+  </nav>
+
   <main>
-    <section class="card">
+    <article class="card">
       <h1>About CropMint</h1>
-      <p>CropMint is a lightweight web toolbox designed to convert, compress, and resize images directly inside your browser. It is built for creators, bloggers, students, and everyday users who want quick results without installing software.</p>
+      <p>CropMint started with a simple goal: make changing an image format feel effortless. No sign-ups, no heavy menus, and no waiting around.</p>
 
-      <h2>How It Works</h2>
-      <p>All image processing runs client-side using standard HTML5 Canvas APIs. When you choose a file, adjust quality or dimensions, and export, the work happens locally on your device.</p>
+      <h2>How it works</h2>
+      <p>Pick a photo, choose PNG, JPG, or WebP, and save the new copy. Everything happens right on your own device, so your pictures never leave your hands.</p>
 
-      <h2>What You Can Do</h2>
+      <h2>Made for everyday work</h2>
       <ul>
-        <li>Convert between popular formats such as WebP, JPG, and PNG.</li>
-        <li>Reduce file sizes to speed up websites, uploads, and messaging.</li>
-        <li>Resize image dimensions while keeping aspect ratios intact.</li>
+        <li>Switch between PNG, JPG, and WebP in a couple of taps.</li>
+        <li>Keep personal photos private while you work.</li>
+        <li>Works just as comfortably on a phone as on a laptop.</li>
       </ul>
-    </section>
+    </article>
   </main>
+
   <footer>
-    <p>
-      &copy; 2026 CropMint
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy Policy</a>
+    <span>© <span id="year"></span> CropMint</span>
+    <nav aria-label="Footer navigation">
+      <a href="./">Converter</a> ·
+      <a href="privacy.html">Privacy</a> ·
       <a href="contact.html">Contact</a>
-    </p>
+    </nav>
   </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
