@@ -85,11 +85,12 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
+    /* تكبير مربع اختيار الصورة شوية */
     .drop-zone {
       border: 2px dashed #93c5fd;
       background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 18px 14px;
+      border-radius: 14px;
+      padding: 28px 16px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -102,15 +103,15 @@
     }
 
     .drop-title {
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 700;
-      margin: 0 0 2px;
+      margin: 0 0 4px;
     }
 
     .drop-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
     }
 
     .controls {
@@ -119,6 +120,10 @@
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       align-items: end;
+    }
+
+    .quality-box.disabled {
+      opacity: 0.5;
     }
 
     .dims-row {
@@ -199,6 +204,41 @@
     .btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+
+    /* شريط التحميل والعدّاد المئوي */
+    .progress-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .progress-wrap.active {
+      display: block;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.08s linear;
     }
 
     .preview-wrap {
@@ -291,9 +331,9 @@
           </select>
         </div>
 
-        <div>
-          <label for="qualityRange">Quality: <span id="qualityVal">85</span>%</label>
-          <input type="range" id="qualityRange" min="10" max="100" value="85" />
+        <div class="quality-box disabled" id="qualityBox">
+          <label for="qualityRange" id="qualityLabel">Quality: <span id="qualityVal">85</span>% (Lossless PNG)</label>
+          <input type="range" id="qualityRange" min="10" max="100" value="85" disabled />
         </div>
       </div>
 
@@ -311,6 +351,16 @@
       <div class="actions">
         <button type="button" class="btn btn-primary" id="processBtn" disabled>Process</button>
         <a class="btn btn-secondary" id="downloadBtn" download="cropmint-output.png" style="display:none;">Download</a>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-top">
+          <span id="progressStatus">Processing...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
       </div>
 
       <div class="preview-wrap" id="previewWrap">
@@ -342,39 +392,61 @@
     let loadedImage = null;
     let originalSize = 0;
     let aspectRatio = 1;
+    let isUpdatingDims = false;
+    let currentOutputUrl = null;
 
     const dropZone = document.getElementById("dropZone");
     const fileInput = document.getElementById("fileInput");
     const formatSelect = document.getElementById("formatSelect");
+    const qualityBox = document.getElementById("qualityBox");
+    const qualityLabel = document.getElementById("qualityLabel");
     const qualityRange = document.getElementById("qualityRange");
-    const qualityVal = document.getElementById("qualityVal");
     const widthInput = document.getElementById("widthInput");
     const heightInput = document.getElementById("heightInput");
     const processBtn = document.getElementById("processBtn");
     const downloadBtn = document.getElementById("downloadBtn");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressStatus = document.getElementById("progressStatus");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
     const previewWrap = document.getElementById("previewWrap");
     const previewImg = document.getElementById("previewImg");
     const metaText = document.getElementById("metaText");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    qualityRange.addEventListener("input", () => {
-      qualityVal.textContent = qualityRange.value;
-    });
+    function updateQualityState() {
+      const isPng = formatSelect.value === "image/png";
+      qualityRange.disabled = isPng;
+      qualityBox.classList.toggle("disabled", isPng);
+      if (isPng) {
+        qualityLabel.innerHTML = `Quality: <span id="qualityVal">${qualityRange.value}</span>% (Lossless PNG)`;
+      } else {
+        qualityLabel.innerHTML = `Quality: <span id="qualityVal">${qualityRange.value}</span>%`;
+      }
+    }
+
+    formatSelect.addEventListener("change", updateQualityState);
+    qualityRange.addEventListener("input", updateQualityState);
+    updateQualityState();
 
     widthInput.addEventListener("input", () => {
-      if (!loadedImage) return;
+      if (!loadedImage || isUpdatingDims) return;
       const w = parseInt(widthInput.value, 10);
       if (!Number.isNaN(w) && w > 0) {
-        heightInput.value = Math.round(w / aspectRatio);
+        isUpdatingDims = true;
+        heightInput.value = Math.max(1, Math.round(w / aspectRatio));
+        isUpdatingDims = false;
       }
     });
 
     heightInput.addEventListener("input", () => {
-      if (!loadedImage) return;
+      if (!loadedImage || isUpdatingDims) return;
       const h = parseInt(heightInput.value, 10);
       if (!Number.isNaN(h) && h > 0) {
-        widthInput.value = Math.round(h * aspectRatio);
+        isUpdatingDims = true;
+        widthInput.value = Math.max(1, Math.round(h * aspectRatio));
+        isUpdatingDims = false;
       }
     });
 
@@ -424,39 +496,81 @@
           const kb = (originalSize / 1024).toFixed(1);
           metaText.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · ${kb} KB`;
           downloadBtn.style.display = "none";
+          progressWrap.classList.remove("active");
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function setProgress(pct, label) {
+      progressFill.style.width = `${pct}%`;
+      progressPercent.textContent = `${pct}%`;
+      if (label) progressStatus.textContent = label;
+    }
+
     processBtn.addEventListener("click", () => {
       if (!loadedImage) return;
+
+      processBtn.disabled = true;
+      downloadBtn.style.display = "none";
+      progressWrap.classList.add("active");
+      setProgress(0, "Processing...");
+
       const targetW = Math.max(1, parseInt(widthInput.value, 10) || loadedImage.naturalWidth);
       const targetH = Math.max(1, parseInt(heightInput.value, 10) || loadedImage.naturalHeight);
-
-      const canvas = document.createElement("canvas");
-      canvas.width = targetW;
-      canvas.height = targetH;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(loadedImage, 0, 0, targetW, targetH);
-
       const mime = formatSelect.value;
       const quality = parseInt(qualityRange.value, 10) / 100;
       const ext = mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp";
 
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        previewImg.src = url;
-        downloadBtn.href = url;
-        downloadBtn.download = `cropmint-output.${ext}`;
-        downloadBtn.style.display = "inline-flex";
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += 10;
+        if (pct < 90) {
+          setProgress(pct, "Processing...");
+        } else {
+          clearInterval(timer);
+        }
+      }, 45);
 
-        const origKB = (originalSize / 1024).toFixed(1);
-        const outKB = (blob.size / 1024).toFixed(1);
-        metaText.textContent = `${targetW} × ${targetH} px · ${origKB} KB → ${outKB} KB (${ext.toUpperCase()})`;
-      }, mime, quality);
+      setTimeout(() => {
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+
+        if (mime === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, targetW, targetH);
+        }
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(loadedImage, 0, 0, targetW, targetH);
+
+        canvas.toBlob((blob) => {
+          clearInterval(timer);
+          if (!blob) {
+            setProgress(0, "Error");
+            processBtn.disabled = false;
+            return;
+          }
+
+          if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
+          currentOutputUrl = URL.createObjectURL(blob);
+
+          setProgress(100, "Done!");
+          previewImg.src = currentOutputUrl;
+          downloadBtn.href = currentOutputUrl;
+          downloadBtn.download = `cropmint-output.${ext}`;
+          downloadBtn.style.display = "inline-flex";
+
+          const origKB = (originalSize / 1024).toFixed(1);
+          const outKB = (blob.size / 1024).toFixed(1);
+          metaText.textContent = `${targetW} × ${targetH} px · ${origKB} KB → ${outKB} KB (${ext.toUpperCase()})`;
+          processBtn.disabled = false;
+        }, mime, mime === "image/png" ? undefined : quality);
+      }, 450);
     });
   </script>
 </body>
