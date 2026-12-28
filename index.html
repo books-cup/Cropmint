@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CropMint — Image Converter &amp; Resizer</title>
-  <meta name="description" content="Convert, compress, and resize images locally in your browser with CropMint." />
+  <title>CropMint — Image Converter</title>
+  <meta name="description" content="Convert images between PNG, JPG, and WebP locally in your browser with CropMint." />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -115,21 +115,6 @@
 
     .controls {
       margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
-    .quality-box.muted {
-      opacity: 0.65;
-    }
-
-    .dims-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
     }
 
     label {
@@ -140,31 +125,20 @@
       margin-bottom: 5px;
     }
 
-    select,
-    input[type="number"],
-    input[type="range"] {
+    select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.96rem;
     }
 
-    select:focus,
-    input[type="number"]:focus {
+    select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    input[type="range"] {
-      padding: 6px 0;
-      border: none;
-      background: transparent;
-      accent-color: var(--primary);
-      cursor: pointer;
     }
 
     .actions {
@@ -309,7 +283,7 @@
   </nav>
 
   <header class="hero">
-    <h1>Image Converter &amp; Resizer</h1>
+    <h1>Image Converter</h1>
   </header>
 
   <main>
@@ -329,32 +303,16 @@
             <option value="image/webp">WebP</option>
           </select>
         </div>
-
-        <div class="quality-box" id="qualityBox">
-          <label for="qualityRange">Quality: <span id="qualityVal">85</span>% <span id="qualityNote" style="font-weight:400;">(PNG ignores quality)</span></label>
-          <input type="range" id="qualityRange" min="10" max="100" value="85" />
-        </div>
-      </div>
-
-      <div class="dims-row">
-        <div>
-          <label for="widthInput">Width (px)</label>
-          <input type="number" id="widthInput" min="1" placeholder="Auto" disabled />
-        </div>
-        <div>
-          <label for="heightInput">Height (px)</label>
-          <input type="number" id="heightInput" min="1" placeholder="Auto" disabled />
-        </div>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="processBtn" disabled>Process</button>
+        <button type="button" class="btn btn-primary" id="processBtn" disabled>Convert</button>
         <a class="btn btn-secondary" id="downloadBtn" download="cropmint-output.png" style="display:none;">Download</a>
       </div>
 
       <div class="progress-wrap" id="progressWrap">
         <div class="progress-top">
-          <span id="progressStatus">Processing...</span>
+          <span id="progressStatus">Converting...</span>
           <span id="progressPercent">0%</span>
         </div>
         <div class="progress-track">
@@ -372,7 +330,7 @@
       <h2>Why use CropMint?</h2>
       <ul>
         <li><strong>Complete Privacy:</strong> Your photos are never uploaded to any server. Everything runs locally via HTML5 Canvas.</li>
-        <li><strong>Fast &amp; Lightweight:</strong> Convert, compress, and resize images in seconds with no bloat.</li>
+        <li><strong>Fast &amp; Lightweight:</strong> Convert images in seconds with no bloat.</li>
         <li><strong>Web Ready:</strong> Export cleanly to PNG, JPG, or WebP.</li>
       </ul>
     </section>
@@ -390,19 +348,11 @@
   <script>
     let loadedImage = null;
     let originalSize = 0;
-    let aspectRatio = 1;
-    let isUpdatingDims = false;
     let currentOutputUrl = null;
 
     const dropZone = document.getElementById("dropZone");
     const fileInput = document.getElementById("fileInput");
     const formatSelect = document.getElementById("formatSelect");
-    const qualityBox = document.getElementById("qualityBox");
-    const qualityVal = document.getElementById("qualityVal");
-    const qualityNote = document.getElementById("qualityNote");
-    const qualityRange = document.getElementById("qualityRange");
-    const widthInput = document.getElementById("widthInput");
-    const heightInput = document.getElementById("heightInput");
     const processBtn = document.getElementById("processBtn");
     const downloadBtn = document.getElementById("downloadBtn");
     const progressWrap = document.getElementById("progressWrap");
@@ -414,37 +364,6 @@
     const metaText = document.getElementById("metaText");
 
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    function updateQualityState() {
-      const isPng = formatSelect.value === "image/png";
-      qualityVal.textContent = qualityRange.value;
-      qualityNote.textContent = isPng ? "(PNG ignores quality)" : "";
-      qualityBox.classList.toggle("muted", isPng);
-    }
-
-    formatSelect.addEventListener("change", updateQualityState);
-    qualityRange.addEventListener("input", updateQualityState);
-    updateQualityState();
-
-    widthInput.addEventListener("input", () => {
-      if (!loadedImage || isUpdatingDims) return;
-      const w = parseInt(widthInput.value, 10);
-      if (!Number.isNaN(w) && w > 0) {
-        isUpdatingDims = true;
-        heightInput.value = Math.max(1, Math.round(w / aspectRatio));
-        isUpdatingDims = false;
-      }
-    });
-
-    heightInput.addEventListener("input", () => {
-      if (!loadedImage || isUpdatingDims) return;
-      const h = parseInt(heightInput.value, 10);
-      if (!Number.isNaN(h) && h > 0) {
-        isUpdatingDims = true;
-        widthInput.value = Math.max(1, Math.round(h * aspectRatio));
-        isUpdatingDims = false;
-      }
-    });
 
     dropZone.addEventListener("click", () => fileInput.click());
     dropZone.addEventListener("keydown", (e) => {
@@ -479,13 +398,6 @@
         const img = new Image();
         img.onload = () => {
           loadedImage = img;
-          aspectRatio = img.naturalWidth / img.naturalHeight;
-
-          widthInput.disabled = false;
-          heightInput.disabled = false;
-          widthInput.value = img.naturalWidth;
-          heightInput.value = img.naturalHeight;
-
           processBtn.disabled = false;
           previewWrap.classList.add("active");
           previewImg.src = ev.target.result;
@@ -511,19 +423,18 @@
       processBtn.disabled = true;
       downloadBtn.style.display = "none";
       progressWrap.classList.add("active");
-      setProgress(0, "Processing...");
+      setProgress(0, "Converting...");
 
-      const targetW = Math.max(1, parseInt(widthInput.value, 10) || loadedImage.naturalWidth);
-      const targetH = Math.max(1, parseInt(heightInput.value, 10) || loadedImage.naturalHeight);
+      const targetW = loadedImage.naturalWidth;
+      const targetH = loadedImage.naturalHeight;
       const mime = formatSelect.value;
-      const quality = parseInt(qualityRange.value, 10) / 100;
       const ext = mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp";
 
       let pct = 0;
       const timer = setInterval(() => {
         pct += 10;
         if (pct < 90) {
-          setProgress(pct, "Processing...");
+          setProgress(pct, "Converting...");
         } else {
           clearInterval(timer);
         }
@@ -540,8 +451,6 @@
           ctx.fillRect(0, 0, targetW, targetH);
         }
 
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(loadedImage, 0, 0, targetW, targetH);
 
         canvas.toBlob((blob) => {
@@ -565,7 +474,7 @@
           const outKB = (blob.size / 1024).toFixed(1);
           metaText.textContent = `${targetW} × ${targetH} px · ${origKB} KB → ${outKB} KB (${ext.toUpperCase()})`;
           processBtn.disabled = false;
-        }, mime, mime === "image/png" ? undefined : quality);
+        }, mime, mime === "image/png" ? undefined : 0.92);
       }, 450);
     });
   </script>
