@@ -214,16 +214,30 @@
       transition: width 0.08s linear;
     }
 
-    .meta {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      text-align: center;
+    .preview-wrap {
+      margin-top: 16px;
       display: none;
+      gap: 8px;
     }
 
-    .meta.active {
-      display: block;
+    .preview-wrap.active {
+      display: grid;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      margin: 0 auto;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
     }
 
     .ad-slot {
@@ -324,7 +338,10 @@
         </div>
       </div>
 
-      <div class="meta" id="metaText"></div>
+      <div class="preview-wrap" id="previewWrap">
+        <img id="previewImg" class="preview-img" alt="Preview" />
+        <div class="meta" id="metaText"></div>
+      </div>
     </section>
 
     <!-- AdSense Slot 1: Under main converter card -->
@@ -372,6 +389,8 @@
     const progressStatus = document.getElementById("progressStatus");
     const progressPercent = document.getElementById("progressPercent");
     const progressFill = document.getElementById("progressFill");
+    const previewWrap = document.getElementById("previewWrap");
+    const previewImg = document.getElementById("previewImg");
     const metaText = document.getElementById("metaText");
 
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -410,9 +429,10 @@
         img.onload = () => {
           loadedImage = img;
           processBtn.disabled = false;
+          previewWrap.classList.add("active");
+          previewImg.src = ev.target.result;
           const kb = (originalSize / 1024).toFixed(1);
           metaText.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · ${kb} KB`;
-          metaText.classList.add("active");
           downloadBtn.style.display = "none";
           progressWrap.classList.remove("active");
         };
@@ -475,6 +495,7 @@
           currentOutputUrl = URL.createObjectURL(blob);
 
           setProgress(100, "Done!");
+          previewImg.src = currentOutputUrl;
           downloadBtn.href = currentOutputUrl;
           downloadBtn.download = `cropmint-output.${ext}`;
           downloadBtn.style.display = "inline-flex";
@@ -482,7 +503,6 @@
           const origKB = (originalSize / 1024).toFixed(1);
           const outKB = (blob.size / 1024).toFixed(1);
           metaText.textContent = `${targetW} × ${targetH} px · ${origKB} KB → ${outKB} KB (${ext.toUpperCase()})`;
-          metaText.classList.add("active");
           processBtn.disabled = false;
         }, mime, mime === "image/png" ? undefined : 0.92);
       }, 450);
