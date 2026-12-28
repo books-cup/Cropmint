@@ -44,10 +44,11 @@
       padding: 12px 16px;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--primary);
@@ -56,14 +57,14 @@
 
     .hero {
       max-width: 780px;
-      margin: 18px auto 12px;
+      margin: 16px auto 12px;
       padding: 0 16px;
       text-align: center;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+      font-size: clamp(1.3rem, 3.5vw, 1.7rem);
       font-weight: 800;
       color: var(--text);
     }
@@ -87,8 +88,8 @@
     .drop-zone {
       border: 2px dashed #93c5fd;
       background: var(--surface-soft);
-      border-radius: 14px;
-      padding: 28px 16px;
+      border-radius: 12px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -101,15 +102,15 @@
     }
 
     .drop-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      margin: 0 0 4px;
+      margin: 0 0 2px;
     }
 
     .drop-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .controls {
@@ -228,13 +229,18 @@
 
     .card h2 {
       margin: 0 0 8px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
 
-    .card p {
+    .card ul {
       margin: 0;
+      padding-left: 18px;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .card li + li {
+      margin-top: 6px;
     }
 
     footer {
@@ -314,8 +320,12 @@
     </section>
 
     <section class="card">
-      <h2>Local processing</h2>
-      <p>Images are converted, compressed, and resized inside your browser via HTML5 Canvas with no uploads.</p>
+      <h2>Why use CropMint?</h2>
+      <ul>
+        <li><strong>Complete Privacy:</strong> Your photos are never uploaded to any server. Everything runs locally via HTML5 Canvas.</li>
+        <li><strong>Fast &amp; Lightweight:</strong> Convert, compress, and resize images in seconds with no bloat.</li>
+        <li><strong>Web Ready:</strong> Export cleanly to PNG, JPG, or WebP.</li>
+      </ul>
     </section>
   </main>
 
