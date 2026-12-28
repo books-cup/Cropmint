@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CropMint — Free Image Converter, Compressor & Resizer</title>
-  <meta name="description" content="Convert, compress, and resize images privately in your browser with CropMint. Supports JPG, PNG, and WebP." />
+  <meta name="description" content="Convert, compress, and resize images privately in your browser with CropMint. Supports PNG, JPG, and WebP." />
   <style>
     :root {
-      --bg: #eef2f7;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
-      --border: #dbe3ee;
+      --border: #e2e8f0;
       --accent-soft: #eff6ff;
     }
 
@@ -30,48 +30,75 @@
       line-height: 1.6;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #ffffff;
-      padding: 24px 16px 32px;
-      border-radius: 0 0 22px 22px;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+    /* هيدر نظيف وأنحف */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    .header-inner {
+    .nav-inner {
       max-width: 820px;
       margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .brand {
-      display: inline-block;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--primary);
       text-decoration: none;
-      margin-bottom: 12px;
     }
 
-    header h1 {
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      max-width: 820px;
+      margin: 20px auto 14px;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-size: clamp(1.35rem, 3.8vw, 1.85rem);
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text);
     }
 
-    header p {
+    .hero p {
       margin: 0;
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 0.98rem;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
     main {
       max-width: 820px;
-      margin: -14px auto 36px;
+      margin: 0 auto 36px;
       padding: 0 16px;
       display: grid;
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
@@ -79,14 +106,14 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .drop-zone {
-      border: 2px dashed #60a5fa;
+      border: 2px dashed #93c5fd;
       background: var(--surface-soft);
       border-radius: 14px;
-      padding: 32px 18px;
+      padding: 28px 16px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -99,30 +126,37 @@
     }
 
     .drop-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 0 0 4px;
     }
 
     .drop-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     .controls {
       margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       align-items: end;
     }
 
+    .dims-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
     label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--text);
       margin-bottom: 5px;
     }
 
@@ -135,13 +169,31 @@
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     input[type="range"] {
-      padding: 4px 0;
+      padding: 6px 0;
       border: none;
       background: transparent;
+      accent-color: var(--primary);
+    }
+
+    .ratio-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
     }
 
     .actions {
@@ -155,7 +207,7 @@
       border: none;
       border-radius: 10px;
       padding: 11px 18px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -186,7 +238,7 @@
     .preview-wrap {
       margin-top: 18px;
       display: none;
-      gap: 14px;
+      gap: 12px;
     }
 
     .preview-wrap.active {
@@ -195,29 +247,30 @@
 
     .preview-img {
       max-width: 100%;
-      max-height: 320px;
+      max-height: 300px;
       object-fit: contain;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #f1f5f9;
+      background: #f8fafc;
       margin: 0 auto;
     }
 
     .meta {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       text-align: center;
     }
 
     .card h2 {
       margin: 0 0 10px;
-      font-size: 1.2rem;
+      font-size: 1.12rem;
     }
 
     .card ul {
       margin: 0;
-      padding-left: 20px;
+      padding-left: 18px;
       color: var(--muted);
+      font-size: 0.92rem;
     }
 
     .card li + li {
@@ -226,13 +279,13 @@
 
     footer {
       max-width: 820px;
-      margin: 0 auto 32px;
+      margin: 0 auto 30px;
       padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.92rem;
+      gap: 10px;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -241,26 +294,30 @@
       text-decoration: none;
       font-weight: 600;
     }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
+  <nav class="navbar">
+    <div class="nav-inner">
       <a href="./" class="brand">CropMint</a>
-      <h1>Convert, Compress &amp; Resize Images</h1>
-      <p>Free, fast, and 100% private client-side image utility — no uploads required.</p>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </div>
     </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Convert, Compress &amp; Resize Images</h1>
+    <p>Free, fast, and 100% private — everything runs locally in your browser.</p>
   </header>
 
   <main>
     <section class="card">
       <div class="drop-zone" id="dropZone" role="button" tabindex="0">
         <p class="drop-title">Tap to choose an image or drag &amp; drop it here</p>
-        <p class="drop-sub">Supports JPG, PNG, WebP, GIF · Processed locally in your browser</p>
+        <p class="drop-sub">Supports PNG, JPG, WebP, GIF · No uploads required</p>
         <input type="file" id="fileInput" accept="image/*" hidden />
       </div>
 
@@ -268,9 +325,9 @@
         <div>
           <label for="formatSelect">Output Format</label>
           <select id="formatSelect">
-            <option value="image/webp">WebP</option>
+            <option value="image/png" selected>PNG</option>
             <option value="image/jpeg">JPG</option>
-            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
           </select>
         </div>
 
@@ -278,16 +335,27 @@
           <label for="qualityRange">Quality: <span id="qualityVal">85</span>%</label>
           <input type="range" id="qualityRange" min="10" max="100" value="85" />
         </div>
+      </div>
 
+      <div class="dims-row">
         <div>
-          <label for="widthInput">Max Width (px, optional)</label>
-          <input type="number" id="widthInput" min="1" placeholder="Auto" />
+          <label for="widthInput">Width (px)</label>
+          <input type="number" id="widthInput" min="1" placeholder="Original width" disabled />
+        </div>
+        <div>
+          <label for="heightInput">Height (px)</label>
+          <input type="number" id="heightInput" min="1" placeholder="Original height" disabled />
         </div>
       </div>
 
+      <label class="ratio-check">
+        <input type="checkbox" id="keepRatio" checked />
+        Keep aspect ratio
+      </label>
+
       <div class="actions">
         <button type="button" class="btn btn-primary" id="processBtn" disabled>Process Image</button>
-        <a class="btn btn-secondary" id="downloadBtn" download="cropmint-output" style="display:none;">Download</a>
+        <a class="btn btn-secondary" id="downloadBtn" download="cropmint-output.png" style="display:none;">Download</a>
       </div>
 
       <div class="preview-wrap" id="previewWrap">
@@ -301,7 +369,7 @@
       <ul>
         <li><strong>Complete Privacy:</strong> Your photos are never uploaded to any external server. Everything runs locally using HTML5 Canvas.</li>
         <li><strong>Fast &amp; Lightweight:</strong> Instant format conversion, compression, and resizing with zero bloat.</li>
-        <li><strong>SEO &amp; Web Ready:</strong> Optimize images into WebP or compressed JPG/PNG for faster pages.</li>
+        <li><strong>SEO &amp; Web Ready:</strong> Optimize images into PNG, JPG, or WebP for faster pages.</li>
       </ul>
     </section>
   </main>
@@ -318,6 +386,7 @@
   <script>
     let loadedImage = null;
     let originalSize = 0;
+    let aspectRatio = 1;
 
     const dropZone = document.getElementById("dropZone");
     const fileInput = document.getElementById("fileInput");
@@ -325,6 +394,8 @@
     const qualityRange = document.getElementById("qualityRange");
     const qualityVal = document.getElementById("qualityVal");
     const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const keepRatio = document.getElementById("keepRatio");
     const processBtn = document.getElementById("processBtn");
     const downloadBtn = document.getElementById("downloadBtn");
     const previewWrap = document.getElementById("previewWrap");
@@ -335,6 +406,22 @@
 
     qualityRange.addEventListener("input", () => {
       qualityVal.textContent = qualityRange.value;
+    });
+
+    widthInput.addEventListener("input", () => {
+      if (!loadedImage || !keepRatio.checked) return;
+      const w = parseInt(widthInput.value, 10);
+      if (!Number.isNaN(w) && w > 0) {
+        heightInput.value = Math.round(w / aspectRatio);
+      }
+    });
+
+    heightInput.addEventListener("input", () => {
+      if (!loadedImage || !keepRatio.checked) return;
+      const h = parseInt(heightInput.value, 10);
+      if (!Number.isNaN(h) && h > 0) {
+        widthInput.value = Math.round(h * aspectRatio);
+      }
     });
 
     dropZone.addEventListener("click", () => fileInput.click());
@@ -370,6 +457,13 @@
         const img = new Image();
         img.onload = () => {
           loadedImage = img;
+          aspectRatio = img.naturalWidth / img.naturalHeight;
+
+          widthInput.disabled = false;
+          heightInput.disabled = false;
+          widthInput.value = img.naturalWidth;
+          heightInput.value = img.naturalHeight;
+
           processBtn.disabled = false;
           previewWrap.classList.add("active");
           previewImg.src = ev.target.result;
@@ -384,14 +478,8 @@
 
     processBtn.addEventListener("click", () => {
       if (!loadedImage) return;
-      const maxW = parseInt(widthInput.value, 10);
-      let targetW = loadedImage.naturalWidth;
-      let targetH = loadedImage.naturalHeight;
-
-      if (!Number.isNaN(maxW) && maxW > 0 && targetW > maxW) {
-        targetH = Math.round((targetH * maxW) / targetW);
-        targetW = maxW;
-      }
+      const targetW = Math.max(1, parseInt(widthInput.value, 10) || loadedImage.naturalWidth);
+      const targetH = Math.max(1, parseInt(heightInput.value, 10) || loadedImage.naturalHeight);
 
       const canvas = document.createElement("canvas");
       canvas.width = targetW;
